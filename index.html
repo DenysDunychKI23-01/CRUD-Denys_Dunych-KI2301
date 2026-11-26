@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог комп'ютерної техніки — CRUD та RLS</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Каталог комп'ютерної техніки</h1>
+
+    <!-- Блок автентифікації -->
+    <section class="card-section">
+      <h2>Обліковий запис</h2>
+      <p id="auth-status" class="status-badge" role="status" aria-live="polite"></p>
+
+      <div id="auth-forms" class="auth-grid">
+        <form id="login-form">
+          <h3>Вхід</h3>
+          <label for="login-email">Електронна адреса</label>
+          <input id="login-email" type="email" placeholder="admin@catalog.com" required>
+          <label for="login-password">Пароль</label>
+          <input id="login-password" type="password" required>
+          <button type="submit">Увійти</button>
+        </form>
+
+        <form id="register-form">
+          <h3>Реєстрація</h3>
+          <label for="register-email">Електронна адреса</label>
+          <input id="register-email" type="email" placeholder="newuser@catalog.com" required>
+          <label for="register-password">Пароль (мін. 6 символів)</label>
+          <input id="register-password" type="password" minlength="6" required>
+          <button type="submit" class="btn-secondary">Зареєструватися</button>
+        </form>
+      </div>
+
+      <div id="user-panel" hidden>
+        <p id="user-info"></p>
+        <button id="logout-button" type="button" class="btn-danger">Вийти з акаунта</button>
+      </div>
+    </section>
+
+    <!-- Каталог товарів + Пошук, фільтрація та сортування -->
+    <section class="card-section">
+      <h2>Доступні товари</h2>
+
+      <div class="filters-bar">
+        <input id="search-input" type="search" placeholder="Пошук за назвою або брендом...">
+        <select id="category-filter">
+          <option value="all">Усі категорії</option>
+          <option value="Ноутбуки">Ноутбуки</option>
+          <option value="Периферія">Периферія</option>
+          <option value="Монітори">Монітори</option>
+        </select>
+        <select id="sort-select">
+          <option value="id-asc">За замовчуванням (ID ↑)</option>
+          <option value="price-asc">Ціна: від дешевших</option>
+          <option value="price-desc">Ціна: від дорожчих</option>
+          <option value="name-asc">Назва: А → Я</option>
+          <option value="name-desc">Назва: Я → А</option>
+        </select>
+      </div>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="products-list" class="products-list"></ul>
+    </section>
+
+    <!-- Адміністративна панель (INSERT / UPDATE) -->
+    <section id="admin-panel" class="card-section admin-box" hidden>
+      <h2>Адміністративна панель</h2>
+      <p id="form-status" role="status" aria-live="polite"></p>
+      <form id="product-form">
+        <input id="product-id" type="hidden">
+
+        <label for="name">Назва моделі *</label>
+        <input id="name" required maxlength="150" placeholder="Наприклад: ThinkPad X1 Carbon">
+
+        <label for="brand">Бренд *</label>
+        <input id="brand" required maxlength="100" placeholder="Наприклад: Lenovo">
+
+        <label for="category">Категорія *</label>
+        <select id="category" required>
+          <option value="Ноутбуки">Ноутбуки</option>
+          <option value="Периферія">Периферія</option>
+          <option value="Монітори">Монітори</option>
+        </select>
+
+        <label for="price">Ціна (грн) *</label>
+        <input id="price" type="number" step="0.01" min="1" max="1000000" required placeholder="25000">
+
+        <div class="form-buttons">
+          <button id="save-button" type="submit">Додати товар</button>
+          <button id="cancel-button" type="button" class="btn-secondary" hidden>Скасувати редагування</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
